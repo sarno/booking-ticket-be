@@ -44,4 +44,12 @@ func HttpResponse(param ParamHTTPResp) {
 			message = param.Err.Error()
 		}
 	}
+
+	param.Gin.JSON(param.Code, Response{
+		Status:  constants.Error,
+		Message: message,
+		Data:    param.Data,
+	})
+
+	return
 }
